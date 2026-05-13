@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пизделки с кентами</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #2a2a3b);
+            font-family: 'Segoe UI', system-ui;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .chat-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            width: 500px;
+            max-width: 100%;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #ffd966;
+            font-size: 28px;
+            margin: 0 0 10px 0;
+        }
+        .sub {
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        .messages {
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            height: 350px;
+            overflow-y: auto;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .msg {
+            background: #2d2d44;
+            margin-bottom: 12px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: white;
+            width: fit-content;
+            max-width: 80%;
+        }
+        .msg strong {
+            color: #ffb347;
+        }
+        .my-msg {
+            background: #3a6ea5;
+            margin-left: auto;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 40px;
+            background: #0f0f1a;
+            color: white;
+            font-size: 15px;
+        }
+        button {
+            background: #ffb347;
+            border: none;
+            border-radius: 40px;
+            padding: 0 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #ff9f1a;
+            transform: scale(0.97);
+        }
+        .demo-note {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #aaa;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-box">
+    <h1>🤡 ПИЗДЕЛКИ С КЕНТАМИ</h1>
+    <div class="sub">⚡ демка – можно писать, но после обновления сообщения пропадут</div>
+
+    <div class="messages" id="messageArea">
+        <!-- демо-сообщения -->
+        <div class="msg"><strong>Диман:</strong> чё как кенты</div>
+        <div class="msg"><strong>Санёк:</strong> да пиздим потихоньку</div>
+        <div class="msg my-msg"><strong>Ты:</strong> демка залетная 🔥</div>
+        <div class="msg"><strong>Колян:</strong> надо бы свой чат запилить</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="messageInput" placeholder="Пиши сюда..." autocomplete="off">
+        <button id="sendBtn">🗣️ Отправить</button>
+    </div>
+    <div class="demo-note">
+        💡 Сейчас это только демка – сообщения живут пока не обновишь страницу.<br>
+        Чтобы сохранять навсегда – нужен сервер, но и так можно пиздеть в реальном времени (внутри одного компа).
+    </div>
+</div>
+
+<script>
+    const messageArea = document.getElementById('messageArea');
+    const input = document.getElementById('messageInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function addMessage(sender, text, isMe = false) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'msg' + (isMe ? ' my-msg' : '');
+        msgDiv.innerHTML = `<strong>${sender}:</strong> ${text}`;
+        messageArea.appendChild(msgDiv);
+        // автоскролл вниз
+        messageArea.scrollTop = messageArea.scrollHeight;
+    }
+
+    function sendMessage() {
+        let text = input.value.trim();
+        if (text === "") return;
+        // от имени "Ты"
+        addMessage("Ты", text, true);
+        input.value = "";
+        // Имитация ответа кента (для прикола через 1.5 секунды)
+        setTimeout(() => {
+            const randomAnswers = [
+                "хаха кринж", "норм тема", "давай ещё", "ага ща", "ты лучший 🔥",
+                "погнали", "пиздато", "а кто это?", "по делу", "жги дальше"
+            ];
+            const randomAnswer = randomAnswers[Math.floor(Math.random() * randomAnswers.length)];
+            const randomKent = ["Диман", "Санёк", "Колян", "Лёха", "Бро"][Math.floor(Math.random() * 5)];
+            addMessage(randomKent, randomAnswer, false);
+        }, 1400);
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+</script>
+</body>
+</html>
